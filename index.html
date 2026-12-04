@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdaptaVida | Alquiler Inteligente de Equipos Ortopédicos en Santa Cruz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              teal: '#0D9488',
+              darkTeal: '#0F766E',
+              lightTeal: '#CCFBF1',
+              navy: '#0F172A',
+              surface: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="font-sans text-slate-800 bg-brand-surface antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Barra superior de urgencias médicas -->
+  <div class="bg-brand-navy text-white text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
+      <p class="flex items-center justify-center sm:justify-start gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span><strong>Entrega Express &lt; 2 horas</strong> en Distrito Municipal N.º 11 (Centro / 1er y 2do Anillo, Santa Cruz)</span>
+      </p>
+      <a href="https://wa.me/59170046409?text=Hola%20AdaptaVida,%20necesito%20cotizar%20un%20equipo%20ortop%C3%A9dico%20de%20urgencia" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:text-white font-semibold transition flex items-center gap-1.5">
+        <i class="fa-brands fa-whatsapp text-base"></i> Línea Directa: +591 70046409
+      </a>
+    </div>
+  </div>
+
+  <!-- 1. NAVEGACIÓN SUPERIOR FIJA -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 rounded-xl bg-brand-teal text-white flex items-center justify-center shadow-md shadow-teal-600/20 group-hover:bg-brand-darkTeal transition">
+          <i class="fa-solid fa-wheelchair-move text-xl"></i>
+        </div>
+        <div>
+          <span class="text-2xl font-extrabold tracking-tight text-brand-navy">Adapta<span class="text-brand-teal">Vida</span></span>
+          <span class="block text-[11px] font-medium text-slate-500 -mt-1">Santa Cruz · Distrito 11</span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#catalogo" class="hover:text-brand-teal transition">Catálogo</a>
+        <a href="#como-funciona" class="hover:text-brand-teal transition">Cómo Funciona</a>
+        <a href="#garantia-devolucion" class="hover:text-brand-teal transition text-brand-darkTeal font-bold">Garantía y Devolución</a>
+        <a href="#bioseguridad" class="hover:text-brand-teal transition">Bioseguridad</a>
+        <a href="#alianzas" class="hover:text-brand-teal transition">Alianza Clínicas</a>
+        <button onclick="openBMCModal()" class="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-table-columns"></i>
+          <span>Espacio BMC</span>
+        </button>
+      </nav>
+
+      <!-- Acción Cotizador WhatsApp + Menú Móvil -->
+      <div class="flex items-center gap-3">
+        <a href="#cotizador" class="hidden sm:inline-flex items-center gap-2 bg-brand-teal hover:bg-brand-darkTeal text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-md shadow-teal-600/20 transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Cotizador WhatsApp</span>
+        </a>
+        <button id="mobileMenuBtn" aria-label="Abrir menú" class="lg:hidden p-3 rounded-xl text-slate-700 hover:bg-slate-100 transition">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#catalogo" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-teal-50 hover:text-brand-teal">Catálogo</a>
+      <a href="#como-funciona" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-teal-50 hover:text-brand-teal">Cómo Funciona</a>
+      <a href="#garantia-devolucion" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-bold text-brand-darkTeal bg-teal-50/70">Garantía y Devolución</a>
+      <a href="#bioseguridad" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-teal-50 hover:text-brand-teal">Bioseguridad</a>
+      <a href="#alianzas" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-teal-50 hover:text-brand-teal">Alianza Clínicas</a>
+      <button onclick="openBMCModal(); document.getElementById('mobileMenu').classList.add('hidden');" class="w-full text-left px-3 py-2.5 rounded-xl text-base font-bold text-amber-900 bg-amber-100 border border-amber-300 hover:bg-amber-200 transition flex items-center gap-2">
+        <i class="fa-solid fa-table-columns"></i> Espacio BMC (Modelo de Negocio)
+      </button>
+      <a href="#cotizador" class="mobile-link w-full mt-2 flex items-center justify-center gap-2 bg-brand-teal text-white font-bold py-3 rounded-xl">
+        <i class="fa-brands fa-whatsapp text-lg"></i> Ir al Cotizador WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. HERO PRINCIPAL -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-white via-teal-50/40 to-brand-surface py-14 sm:py-20 lg:py-24 border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Texto Propuesta de Valor -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100/90 text-brand-darkTeal text-xs sm:text-sm font-bold">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Distrito Municipal N.º 11 – Centro / 1er y 2do Anillo, Santa Cruz</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-brand-navy leading-[1.13] tracking-tight">
+          Alquila equipos ortopédicos sanitizados en Santa Cruz <span class="text-brand-teal">sin descapitalizarte</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+          Accede en minutos a sillas de ruedas, camas clínicas, andadores, muletas y grúas por semanas o meses. Ahorra hasta un 80% frente a la compra, con entrega en domicilio verificado y devolución transparente.
+        </p>
+
+        <!-- Botones de Acción -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+          <a href="#catalogo" class="inline-flex items-center justify-center gap-2.5 bg-brand-navy hover:bg-slate-800 text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-slate-900/15 transition text-base">
+            <i class="fa-solid fa-grid-2"></i>
+            <span>Explorar Catálogo</span>
+          </a>
+          <a href="#cotizador" class="inline-flex items-center justify-center gap-2.5 bg-brand-teal hover:bg-brand-darkTeal text-white font-bold px-7 py-4 rounded-2xl shadow-lg shadow-teal-600/25 transition text-base">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Cotizador Express</span>
+          </a>
+        </div>
+
+        <!-- 3 Insignias Clave -->
+        <div class="grid sm:grid-cols-3 gap-3.5 pt-6 border-t border-slate-200">
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 flex items-center gap-3 shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-teal-50 text-brand-teal flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-truck-fast text-lg"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-brand-navy">Entrega &lt; 2h</p>
+              <p class="text-xs text-slate-500">En Distrito 11</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 flex items-center gap-3 shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-teal-50 text-brand-teal flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-shield-virus text-lg"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-brand-navy">Sello Sanitizado</p>
+              <p class="text-xs text-slate-500">Bioseguridad clínica</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 flex items-center gap-3 shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-teal-50 text-brand-teal flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-qrcode text-lg"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-brand-navy">Pago fácil QR</p>
+              <p class="text-xs text-slate-500">Depósito reembolsable</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta Lateral Destacada -->
+      <div class="lg:col-span-5">
+        <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/80 border border-slate-200/80">
+          <div class="inline-flex items-center gap-1.5 bg-teal-50 border border-teal-200 text-brand-darkTeal px-3.5 py-1.5 rounded-full text-xs font-extrabold mb-4">
+            <i class="fa-solid fa-certificate text-brand-teal"></i> GARANTÍA Y DEVOLUCIÓN TRANSPARENTE
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-slate-100 mb-5 aspect-[16/10] relative">
+            <img
+              src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x500/0D9488/FFFFFF?text=AdaptaVida+Santa+Cruz'"
+              alt="Atención y movilidad ortopédica domiciliaria"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute bottom-3 left-3 bg-brand-navy/90 backdrop-blur-sm text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold">
+              <i class="fa-solid fa-hospital text-teal-400 mr-1.5"></i> Altas hospitalarias y rehabilitación
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-extrabold text-brand-navy">Silla de Ruedas Estándar</h3>
+              <span class="text-xl font-extrabold text-brand-teal">Bs 180<span class="text-xs font-normal text-slate-500">/sem</span></span>
+            </div>
+            <p class="text-sm text-slate-600">
+              En vez de gastar más de Bs 1.500 – 3.500 en compra, alquila por las semanas exactas de recuperación. Depósito reembolsable al 100% al recoger el equipo.
+            </p>
+            <div class="pt-2 flex items-center justify-between text-xs font-semibold text-slate-500 border-t border-slate-100">
+              <span><i class="fa-solid fa-check text-brand-teal mr-1"></i> CI + Factura CRE/SAGUAPAC</span>
+              <span><i class="fa-solid fa-check text-brand-teal mr-1"></i> Contrato digital QR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CATÁLOGO INTERACTIVO -->
+  <section id="catalogo" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado y Toggle Semana / Mes -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Tarifas Transparentes en Bolivianos</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-1">Catálogo de Equipos Ortopédicos</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl">
+            Selecciona la modalidad semanal o mensual. Cada equipo incluye desinfección certificada y detalla su depósito reembolsable.
+          </p>
+        </div>
+
+        <!-- Selector Por Semana / Por Mes -->
+        <div class="inline-flex items-center bg-brand-surface p-1.5 rounded-2xl self-start lg:self-auto border border-slate-200">
+          <button id="btnWeekly" onclick="setBillingPeriod('week')" class="px-5 py-3 rounded-xl text-sm font-bold bg-brand-teal text-white shadow-sm transition cursor-pointer">
+            Por Semana
+          </button>
+          <button id="btnMonthly" onclick="setBillingPeriod('month')" class="px-5 py-3 rounded-xl text-sm font-bold text-slate-600 hover:text-brand-navy transition cursor-pointer">
+            Por Mes <span class="ml-1 text-[11px] bg-teal-100 text-brand-darkTeal px-2 py-0.5 rounded-full">Tarifa Mensual</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filtros por Categoría -->
+      <div class="flex flex-wrap gap-2.5 mb-10" id="categoryFilters">
+        <button onclick="filterCategory('Todos')" data-cat="Todos" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-navy text-white transition cursor-pointer">
+          Todos (6)
+        </button>
+        <button onclick="filterCategory('Movilidad')" data-cat="Movilidad" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-surface border border-slate-200 text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          Movilidad (2)
+        </button>
+        <button onclick="filterCategory('Descanso Clínico')" data-cat="Descanso Clínico" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-surface border border-slate-200 text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          Descanso Clínico (2)
+        </button>
+        <button onclick="filterCategory('Apoyo')" data-cat="Apoyo" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-surface border border-slate-200 text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          Apoyo (2)
+        </button>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- 4. CÓMO FUNCIONA EN 4 PASOS -->
+  <section id="como-funciona" class="py-16 sm:py-24 bg-brand-surface border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Proceso Ágil y Sin Burocracia</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-1">Cómo Funciona en 4 Pasos</h2>
+        <p class="text-slate-600 mt-3">
+          Pensado para resolver urgencias tras un alta hospitalaria en minutos, con reglas claras desde el inicio hasta la devolución.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Paso 1 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-brand-teal font-extrabold text-lg flex items-center justify-center mb-5">
+              01
+            </div>
+            <h3 class="text-lg font-extrabold text-brand-navy mb-2">Elige equipo y plazo</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Elige el equipo y plazo en el catálogo web o por WhatsApp según la indicación médica (por semana o por mes).
+            </p>
+          </div>
+          <span class="mt-5 text-xs font-bold text-brand-teal">Catálogo 24/7 online</span>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-brand-teal font-extrabold text-lg flex items-center justify-center mb-5">
+              02
+            </div>
+            <h3 class="text-lg font-extrabold text-brand-navy mb-2">Validación y pago QR</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Validación rápida (CI + factura de luz/agua) y pago por QR (alquiler + envío + depósito reembolsable).
+            </p>
+          </div>
+          <span class="mt-5 text-xs font-bold text-brand-teal">Aprobación en &lt; 10 min</span>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-brand-teal font-extrabold text-lg flex items-center justify-center mb-5">
+              03
+            </div>
+            <h3 class="text-lg font-extrabold text-brand-navy mb-2">Entrega express (&lt; 2h)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Entrega express (&lt; 2 horas) en domicilio verificado con firma de contrato digital y sello sanitario intacto.
+            </p>
+          </div>
+          <span class="mt-5 text-xs font-bold text-brand-teal">Verificación GPS en sitio</span>
+        </div>
+
+        <!-- Paso 4 -->
+        <div class="bg-brand-navy text-white rounded-3xl p-7 shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brand-teal text-white font-extrabold text-lg flex items-center justify-center mb-5">
+              04
+            </div>
+            <h3 class="text-lg font-extrabold mb-2">Recojo o renovación 1 clic</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Recojo a domicilio o renovación en 1 clic, con devolución inmediata del 100% del depósito por QR.
+            </p>
+          </div>
+          <span class="mt-5 text-xs font-bold text-teal-300">Reembolso al instante</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. NUEVA SECCIÓN EXPLÍCITA: GARANTÍAS, SEGURIDAD Y POLÍTICA DE DEVOLUCIÓN (BLINDAJE EN 4 FILTROS) -->
+  <section id="garantia-devolucion" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado de Sección -->
+      <div class="max-w-3xl mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-brand-darkTeal text-xs font-extrabold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-lock"></i> Seguridad Operativa y Confianza Mutua
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy leading-tight">
+          Garantías, Seguridad y Política de Devolución <span class="text-brand-teal">(Blindaje en 4 Filtros)</span>
+        </h2>
+        <p class="text-slate-600 mt-3 text-base sm:text-lg leading-relaxed">
+          Protegemos cada equipo contra pérdidas, robos o demoras sin frenar la rapidez que necesita una familia en urgencia médica. Así funciona nuestro sistema de respaldo:
+        </p>
+      </div>
+
+      <!-- Grid de los 4 Filtros de Blindaje -->
+      <div class="grid md:grid-cols-2 gap-6 mb-12">
+        <!-- Filtro 1 -->
+        <div class="bg-brand-surface rounded-3xl p-7 border border-slate-200/90 hover:border-teal-300 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-navy text-white flex items-center justify-center shrink-0 text-xl font-extrabold">
+              1
+            </div>
+            <div class="space-y-2.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Filtro 1 · Verificación en Origen</span>
+              <h3 class="text-xl font-extrabold text-brand-navy">Validación de Identidad y Domicilio Real</h3>
+              <ul class="space-y-2 text-sm text-slate-600 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-id-card text-brand-teal mt-1"></i>
+                  <span><strong>Cédula de Identidad (CI) vigente:</strong> Foto anverso y reverso del titular responsable + <em>selfie</em> rápida de validación digital.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-house-circle-check text-brand-teal mt-1"></i>
+                  <span><strong>Comprobante de domicilio real:</strong> Aviso de cobranza de luz (<strong>CRE</strong>) o agua (<strong>SAGUAPAC</strong>) contrastado contra la ubicación GPS exacta donde nuestro repartidor entrega el equipo.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-user-group text-brand-teal mt-1"></i>
+                  <span><strong>Contacto de respaldo:</strong> Teléfono y nombre de un segundo familiar de referencia directa.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtro 2 -->
+        <div class="bg-brand-surface rounded-3xl p-7 border border-slate-200/90 hover:border-teal-300 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-teal text-white flex items-center justify-center shrink-0 text-xl font-extrabold">
+              2
+            </div>
+            <div class="space-y-2.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Filtro 2 · Respaldo Financiero Justo</span>
+              <h3 class="text-xl font-extrabold text-brand-navy">Depósito de Garantía Reembolsable por QR</h3>
+              <ul class="space-y-2 text-sm text-slate-600 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-scale-balanced text-brand-teal mt-1"></i>
+                  <span><strong>Monto proporcional y accesible:</strong> Calculado según el valor del equipo (desde Bs 100 hasta Bs 600), sin exigir cheques en blanco ni garantías bancarias abusivas.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-qrcode text-brand-teal mt-1"></i>
+                  <span><strong>Pago digital trazable:</strong> Se abona mediante código QR bancario junto al primer período de alquiler.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-rotate-left text-brand-teal mt-1"></i>
+                  <span><strong>Reembolso inmediato del 100%:</strong> Al momento del recojo y verificación técnica del equipo en buen estado, devolvemos el depósito íntegro vía transferencia QR en el acto.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtro 3 -->
+        <div class="bg-brand-surface rounded-3xl p-7 border border-slate-200/90 hover:border-teal-300 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-teal text-white flex items-center justify-center shrink-0 text-xl font-extrabold">
+              3
+            </div>
+            <div class="space-y-2.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Filtro 3 · Respaldo Jurídico Ágil</span>
+              <h3 class="text-xl font-extrabold text-brand-navy">Contrato Digital Simple con Validez Legal</h3>
+              <ul class="space-y-2 text-sm text-slate-600 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-file-signature text-brand-teal mt-1"></i>
+                  <span><strong>Aceptación rápida desde el celular:</strong> Firma digital en 1 minuto al momento de recibir el equipo en domicilio.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-barcode text-brand-teal mt-1"></i>
+                  <span><strong>Identificación única:</strong> Registra el número de serie del equipo y su sello indeleble con código QR único de <strong>AdaptaVida</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-gavel text-brand-teal mt-1"></i>
+                  <span><strong>Cláusula de reposición clara:</strong> Establece la fecha acordada de devolución y el valor comercial de reposición únicamente en caso de extravío o daño grave por mal uso.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtro 4 -->
+        <div class="bg-brand-surface rounded-3xl p-7 border border-slate-200/90 hover:border-teal-300 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-navy text-white flex items-center justify-center shrink-0 text-xl font-extrabold">
+              4
+            </div>
+            <div class="space-y-2.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Filtro 4 · Control Activo y Prevención</span>
+              <h3 class="text-xl font-extrabold text-brand-navy">Trazabilidad, Alertas Automáticas y Rastreo GPS</h3>
+              <ul class="space-y-2 text-sm text-slate-600 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-bell text-brand-teal mt-1"></i>
+                  <span><strong>Recordatorio 24h antes:</strong> Mensaje automático por WhatsApp un día antes del vencimiento para elegir entre renovar por otra semana o confirmar horario de recojo.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-shield-halved text-brand-teal mt-1"></i>
+                  <span><strong>Placas QR anti-reventa:</strong> Marcado permanente de propiedad de AdaptaVida que bloquea su comercialización informal.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-satellite-dish text-brand-teal mt-1"></i>
+                  <span><strong>Rastreadores GPS ocultos:</strong> Integrados en la estructura de equipos de alto valor como <strong>camas clínicas ortopédicas</strong>, <strong>sillas neurológicas</strong> y <strong>grúas de transferencia</strong>.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla Transparente de Depósitos + Tarjeta Renovación 1 Clic -->
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Tabla de Depósitos Reembolsables -->
+        <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
+            <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
+              <i class="fa-solid fa-table-list text-teal-400"></i>
+              <span>Tabla Transparente de Depósitos Reembolsables por Equipo</span>
+            </h3>
+            <span class="text-xs bg-teal-500/20 text-teal-300 px-3 py-1 rounded-full font-bold">100% Reembolsable</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-brand-surface border-b border-slate-200 text-slate-600">
+                  <th class="py-3.5 px-5 font-bold">Equipo Ortopédico</th>
+                  <th class="py-3.5 px-4 font-bold">Alquiler Semanal</th>
+                  <th class="py-3.5 px-4 font-bold">Depósito QR</th>
+                  <th class="py-3.5 px-5 font-bold">Trazabilidad</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-5 font-semibold text-brand-navy">Muletas Axilares Regulables (Par)</td>
+                  <td class="py-3.5 px-4 text-slate-600">Bs 60</td>
+                  <td class="py-3.5 px-4 font-extrabold text-brand-teal">Bs 100</td>
+                  <td class="py-3.5 px-5 text-xs text-slate-500">Placa QR + Serie</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-5 font-semibold text-brand-navy">Andador Ortopédico Aluminio c/ Ruedas</td>
+                  <td class="py-3.5 px-4 text-slate-600">Bs 90</td>
+                  <td class="py-3.5 px-4 font-extrabold text-brand-teal">Bs 150</td>
+                  <td class="py-3.5 px-5 text-xs text-slate-500">Placa QR + Serie</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-5 font-semibold text-brand-navy">Silla de Ruedas Estándar Plegable</td>
+                  <td class="py-3.5 px-4 text-slate-600">Bs 180</td>
+                  <td class="py-3.5 px-4 font-extrabold text-brand-teal">Bs 200</td>
+                  <td class="py-3.5 px-5 text-xs text-slate-500">Placa QR + Serie</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-5 font-semibold text-brand-navy">Silla de Ruedas Neurológica / Reclinable</td>
+                  <td class="py-3.5 px-4 text-slate-600">Bs 280</td>
+                  <td class="py-3.5 px-4 font-extrabold text-brand-teal">Bs 350</td>
+                  <td class="py-3.5 px-5 text-xs font-semibold text-brand-darkTeal">Placa QR + GPS oculto</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-5 font-semibold text-brand-navy">Grúa de Transferencia de Pacientes</td>
+                  <td class="py-3.5 px-4 text-slate-600">Bs 400</td>
+                  <td class="py-3.5 px-4 font-extrabold text-brand-teal">Bs 500</td>
+                  <td class="py-3.5 px-5 text-xs font-semibold text-brand-darkTeal">Placa QR + GPS oculto</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="py-3.5 px-5 font-semibold text-brand-navy">Cama Clínica Manual (2 Manivelas + Colchón)</td>
+                  <td class="py-3.5 px-4 text-slate-600">Bs 450</td>
+                  <td class="py-3.5 px-4 font-extrabold text-brand-teal">Bs 600</td>
+                  <td class="py-3.5 px-5 text-xs font-semibold text-brand-darkTeal">Placa QR + GPS oculto</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tarjeta: Renueva en 1 clic sin penalidades -->
+        <div class="lg:col-span-4 bg-gradient-to-br from-teal-700 to-brand-darkTeal text-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-lg">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-calendar-plus"></i>
+            </div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+              Flexibilidad Total
+            </span>
+            <h3 class="text-2xl font-extrabold leading-snug">
+              ¿Necesitas extender el plazo? Renueva en 1 clic por WhatsApp sin penalidades
+            </h3>
+            <p class="text-sm text-teal-50 leading-relaxed">
+              Sabemos que una recuperación médica puede alargarse unos días más. Si avisas antes del vencimiento mediante nuestro recordatorio automático, extiendes tu alquiler pagando solo la nueva semana o mes por QR, sin volver a presentar documentos ni pagar otro depósito.
+            </p>
+          </div>
+
+          <a href="https://wa.me/59170046409?text=Hola%20AdaptaVida,%20deseo%20renovar%20mi%20alquiler%20activo%20por%20una%20semana%20m%C3%A1s" target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-white text-brand-navy hover:bg-teal-50 font-bold py-3.5 px-5 rounded-2xl transition text-sm shadow-md">
+            <i class="fa-brands fa-whatsapp text-lg text-brand-teal"></i>
+            <span>Renovar Alquiler por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PROTOCOLO DE BIOSEGURIDAD CERTIFICADA -->
+  <section id="bioseguridad" class="py-16 sm:py-24 bg-brand-surface border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Higiene Clínica Garantizada</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy leading-tight">
+            Protocolo de Bioseguridad Certificada en 4 Etapas
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed">
+            Eliminamos el miedo a usar equipos médicos reutilizados. Ningún producto sale de nuestro centro operativo sin completar las 4 fases de higienización y recibir su sello inviolable.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+              <span class="text-xs font-extrabold text-brand-teal">ETAPA 01</span>
+              <h4 class="font-bold text-brand-navy mt-1">Desmontaje y Lavado Mecánico</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Limpieza profunda de chasis, ruedas, frenos, manivelas y tapicería removiendo residuos orgánicos.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+              <span class="text-xs font-extrabold text-brand-teal">ETAPA 02</span>
+              <h4 class="font-bold text-brand-navy mt-1">Desinfección Hospitalaria</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Aplicación de amonio cuaternario de quinta generación y vapor a alta temperatura en superficies de contacto.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+              <span class="text-xs font-extrabold text-brand-teal">ETAPA 03</span>
+              <h4 class="font-bold text-brand-navy mt-1">Inspección Mecánica y Lubricación</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Prueba de carga, ajuste de frenos, verificación de altura y control de estabilidad antes del despacho.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+              <span class="text-xs font-extrabold text-brand-teal">ETAPA 04</span>
+              <h4 class="font-bold text-brand-navy mt-1">Embalaje y Sello Sanitario</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Protección film y colocación del precinto fechado <em>"Equipo Sanitizado AdaptaVida"</em> que el cliente rompe al recibir.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sello Visible Equipo Sanitizado -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="bg-brand-navy text-white rounded-3xl p-8 max-w-md w-full shadow-2xl border-4 border-teal-500/30">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-6">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-shield-virus text-teal-400 text-xl"></i>
+                <span class="font-extrabold text-sm tracking-wide text-teal-300">PRECINTO DE CONTROL</span>
+              </div>
+              <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-bold">APROBADO</span>
+            </div>
+
+            <div class="bg-white/5 border border-teal-400/30 rounded-2xl p-6 text-center mb-6">
+              <div class="w-16 h-16 rounded-full bg-brand-teal text-white flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg">
+                <i class="fa-solid fa-certificate"></i>
+              </div>
+              <p class="text-xl font-extrabold tracking-tight text-white">EQUIPO SANITIZADO</p>
+              <p class="text-xs font-bold text-teal-300 uppercase tracking-widest mt-1">AdaptaVida Bolivia</p>
+            </div>
+
+            <ul class="space-y-2.5 text-xs text-slate-300">
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-400"></i> Desinfección clínica certificada antes de cada entrega</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-400"></i> Código QR de historial de mantenimiento incluido</li>
+              <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-teal-400"></i> Listo para contacto seguro con pacientes postoperatorios</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ALIANZA B2B PARA CLÍNICAS, TRAUMATÓLOGOS, FISIOTERAPEUTAS Y ORTOPEDIAS -->
+  <section id="alianzas" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-brand-navy rounded-3xl p-8 sm:p-12 text-white grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-teal-300 bg-teal-500/15 px-3.5 py-1.5 rounded-full">
+            Ecosistema Salud · Distrito 11 Santa Cruz
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+            Alianza B2B para Clínicas, Traumatólogos, Fisioterapeutas y Ortopedias
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Operamos como puente digital en la zona hospitalaria del 1er y 2do Anillo: ayudamos a clínicas a liberar camas agilizando el alta de pacientes recién operados <strong>sin costo para la institución</strong> mediante códigos QR en consultorios, y permitimos a ortopedias aliadas monetizar su stock disponible sin invertir en marketing ni logística.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-3 pt-2 text-xs">
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+              <p class="font-bold text-teal-300"><i class="fa-solid fa-hospital mr-1.5"></i>Clínicas y Médicos</p>
+              <p class="text-slate-400 mt-1">Altas más rápidas con entrega en puerta de clínica en &lt; 2h.</p>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+              <p class="font-bold text-teal-300"><i class="fa-solid fa-qrcode mr-1.5"></i>QR en Consultorios</p>
+              <p class="text-slate-400 mt-1">Material informativo listo para traumatólogos y fisioterapeutas.</p>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+              <p class="font-bold text-teal-300"><i class="fa-solid fa-handshake mr-1.5"></i>Ortopedias Aliadas</p>
+              <p class="text-slate-400 mt-1">Modelo marketplace: rentabiliza inventario ocioso con cero fricción.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <a href="https://wa.me/59170046409?text=Hola%20AdaptaVida,%20soy%20profesional%20de%20salud%20/%20cl%C3%ADnica%20en%20Santa%20Cruz%20y%20quiero%20solicitar%20informaci%C3%B3n%20sobre%20alianzas%20B2B" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-teal hover:bg-brand-darkTeal text-white font-bold py-4 px-6 rounded-2xl shadow-lg transition text-center">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Solicitar Convenio B2B</span>
+          </a>
+          <p class="text-xs text-center text-slate-400">
+            Respuesta directa del equipo operativo en Distrito 11
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. COTIZADOR INTERACTIVO EXPRESS CON WHATSAPP -->
+  <section id="cotizador" class="py-16 sm:py-24 bg-brand-surface border-t border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Reserva en Segundos</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-1">Cotizador Interactivo AdaptaVida</h2>
+        <p class="text-slate-600 mt-2">
+          Calcula el costo exacto de alquiler, envío/recojo en Santa Cruz y tu depósito reembolsable desglosado.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Formulario Izquierda -->
+        <form id="quoteForm" onsubmit="sendQuoteToWhatsApp(event)" class="lg:col-span-7 space-y-5">
+          <div>
+            <label for="quoteEquipment" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">1. Selecciona el equipo ortopédico</label>
+            <select id="quoteEquipment" onchange="updateQuoteSummary()" class="w-full rounded-2xl border border-slate-300 bg-brand-surface px-4 py-3.5 text-sm font-bold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-teal">
+            </select>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="quotePeriod" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">2. Modalidad de alquiler</label>
+              <select id="quotePeriod" onchange="updateQuoteSummary()" class="w-full rounded-2xl border border-slate-300 bg-brand-surface px-4 py-3.5 text-sm font-bold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-teal">
+                <option value="week">Por Semana(s)</option>
+                <option value="month">Por Mes(es)</option>
+              </select>
+            </div>
+            <div>
+              <label for="quoteQty" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">3. Cantidad (<span id="quoteQtyLabel">semanas</span>)</label>
+              <input type="number" id="quoteQty" value="1" min="1" max="24" oninput="updateQuoteSummary()" class="w-full rounded-2xl border border-slate-300 bg-brand-surface px-4 py-3.5 text-sm font-extrabold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+            </div>
+          </div>
+
+          <div>
+            <label for="quoteZone" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">4. Zona de entrega y recojo en Santa Cruz</label>
+            <select id="quoteZone" onchange="updateQuoteSummary()" class="w-full rounded-2xl border border-slate-300 bg-brand-surface px-4 py-3.5 text-sm font-bold text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-teal">
+              <option value="25">Distrito 11 – Centro / 1er y 2do Anillo (Bs 25 ida y vuelta)</option>
+              <option value="35">2do al 4to Anillo – Santa Cruz (Bs 35 ida y vuelta)</option>
+              <option value="45">5to al 8vo Anillo – Santa Cruz (Bs 45 ida y vuelta)</option>
+            </select>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="quoteClientName" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">5. Tu nombre completo</label>
+              <input type="text" id="quoteClientName" required placeholder="Ej. Carolina Méndez" class="w-full rounded-2xl border border-slate-300 bg-brand-surface px-4 py-3.5 text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+            </div>
+            <div>
+              <label for="quoteAddress" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">6. Barrio / Clínica de entrega</label>
+              <input type="text" id="quoteAddress" required placeholder="Ej. Calle España / Clínica Centro" class="w-full rounded-2xl border border-slate-300 bg-brand-surface px-4 py-3.5 text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full flex items-center justify-center gap-3 bg-brand-teal hover:bg-brand-darkTeal text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-teal-600/25 transition text-base cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span>Enviar Cotización Lista por WhatsApp</span>
+          </button>
+        </form>
+
+        <!-- Desglose Financiero Derecha -->
+        <div class="lg:col-span-5 bg-brand-navy text-white rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="border-b border-slate-700 pb-4">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-400">Resumen Transparente</span>
+            <h3 id="summaryEquipTitle" class="text-lg font-extrabold mt-1">Silla de Ruedas Estándar Plegable</h3>
+            <p id="summaryDurationText" class="text-xs text-slate-400 mt-0.5">Modalidad: 1 semana</p>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-300">Tarifa de alquiler:</span>
+              <span id="summaryRentCost" class="font-bold text-white">Bs 180</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-300">Envío + Recojo sanitizado:</span>
+              <span id="summaryShippingCost" class="font-bold text-white">Bs 25</span>
+            </div>
+            <div class="pt-3 border-t border-slate-700 flex justify-between items-center">
+              <span class="font-bold text-teal-300">Subtotal Servicio:</span>
+              <span id="summaryServiceSubtotal" class="text-xl font-extrabold text-white">Bs 205</span>
+            </div>
+          </div>
+
+          <!-- Bloque Desglosado del Depósito Reembolsable -->
+          <div class="bg-teal-950/80 border border-teal-500/40 rounded-2xl p-4 space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-extrabold uppercase text-teal-300">Depósito Reembolsable QR:</span>
+              <span id="summaryDepositCost" class="text-lg font-extrabold text-teal-300">Bs 200</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              *Este monto es 100% tuyo: se te devuelve vía transferencia QR al instante de recoger el equipo en buen estado.
+            </p>
+          </div>
+
+          <div class="pt-2 border-t border-slate-700 flex justify-between items-baseline">
+            <span class="text-xs font-bold uppercase text-slate-400">Total inicial QR (Servicio + Depósito):</span>
+            <span id="summaryGrandTotal" class="text-2xl font-extrabold text-teal-400">Bs 405</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- VENTANA MODAL DESTINADA PARA EL BUSINESS MODEL CANVAS (BMC) -->
+  <div id="bmc-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeBMCModal()">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-brand-navy text-white px-6 py-4 flex items-center justify-between z-10">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-amber-400 font-extrabold">Espacio Académico · Desarrollo Emprendedor</span>
+          <h3 class="text-xl font-extrabold">Business Model Canvas (BMC) — AdaptaVida</h3>
+        </div>
+        <button onclick="closeBMCModal()" aria-label="Cerrar ventana BMC" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold text-lg cursor-pointer transition">✕</button>
+      </div>
+      <div class="p-6 sm:p-8">
+        <div class="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-950 flex items-start gap-3">
+          <i class="fa-solid fa-circle-info text-amber-600 text-lg mt-0.5"></i>
+          <div>
+            <strong>Espacio reservado para la siguiente fase del proyecto:</strong> Aquí se integrará y publicará el <em>Business Model Canvas (BMC)</em> definitivo de <strong>AdaptaVida</strong> una vez concluida la validación del Sprint y los resultados de la encuesta exploratoria.
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-brand-surface">
+            <p class="font-extrabold text-brand-navy text-sm mb-1"><i class="fa-solid fa-handshake text-brand-teal mr-1.5"></i>1. Socios Clave</p>
+            <p class="text-slate-600 leading-relaxed">Ortopedias aliadas del Distrito 11, particulares con equipos en desuso, clínicas, fisioterapeutas y fletes por hora.</p>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-brand-surface">
+            <p class="font-extrabold text-brand-navy text-sm mb-1"><i class="fa-solid fa-gears text-brand-teal mr-1.5"></i>2. Actividades Clave</p>
+            <p class="text-slate-600 leading-relaxed">Gestión del marketplace digital, protocolo de desinfección certificada, validación rápida y logística express.</p>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-brand-surface">
+            <p class="font-extrabold text-brand-navy text-sm mb-1"><i class="fa-solid fa-gem text-brand-teal mr-1.5"></i>3. Propuesta de Valor</p>
+            <p class="text-slate-600 leading-relaxed">Alquiler flexible por días/semanas/meses, pago QR con depósito reembolsable, entrega &lt; 2h y sello <em>Equipo Sanitizado</em>.</p>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-brand-surface">
+            <p class="font-extrabold text-brand-navy text-sm mb-1"><i class="fa-solid fa-heart text-brand-teal mr-1.5"></i>4. Relación con Clientes</p>
+            <p class="text-slate-600 leading-relaxed">Asesoramiento personalizado por WhatsApp Business, alertas automáticas 24h antes y renovación en 1 clic.</p>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-brand-surface">
+            <p class="font-extrabold text-brand-navy text-sm mb-1"><i class="fa-solid fa-users text-brand-teal mr-1.5"></i>5. Segmentos de Clientes</p>
+            <p class="text-slate-600 leading-relaxed">Familiares/cuidadores (Distrito 11, Santa Cruz), pacientes en recuperación temporal y clínicas privadas (B2B).</p>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-brand-surface">
+            <p class="font-extrabold text-brand-navy text-sm mb-1"><i class="fa-solid fa-cubes text-brand-teal mr-1.5"></i>6. Recursos Clave</p>
+            <p class="text-slate-600 leading-relaxed">Plataforma web piloto, red de stock aliado sin inventario propio, insumos de bioseguridad y marca AdaptaVida.</p>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-brand-surface">
+            <p class="font-extrabold text-brand-navy text-sm mb-1"><i class="fa-solid fa-bullhorn text-brand-teal mr-1.5"></i>7. Canales</p>
+            <p class="text-slate-600 leading-relaxed">Sitio web, WhatsApp Business, redes sociales segmentadas (FB/IG/TikTok) y códigos QR en clínicas.</p>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-brand-surface">
+            <p class="font-extrabold text-brand-navy text-sm mb-1"><i class="fa-solid fa-file-invoice-dollar text-brand-teal mr-1.5"></i>8. Estructura de Costos</p>
+            <p class="text-slate-600 leading-relaxed">Arranque Lean sin compra de inventario: hosting, pauta digital, insumos sanitarios y fletes variables por hora.</p>
+          </div>
+          <div class="p-4 rounded-2xl border-2 border-dashed border-slate-300 bg-brand-surface">
+            <p class="font-extrabold text-brand-navy text-sm mb-1"><i class="fa-solid fa-sack-dollar text-brand-teal mr-1.5"></i>9. Fuentes de Ingresos</p>
+            <p class="text-slate-600 leading-relaxed">Comisión 20%–30% por intermediación, tarifas de envío/recojo, convenios B2B y venta de accesorios personales.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-navy text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-teal text-white flex items-center justify-center">
+          <i class="fa-solid fa-wheelchair-move"></i>
+        </div>
+        <div>
+          <span class="text-lg font-extrabold text-white">Adapta<span class="text-teal-400">Vida</span></span>
+          <p class="text-xs text-slate-400">Distrito Municipal N.º 11 – Centro / 1er y 2do Anillo, Santa Cruz de la Sierra, Bolivia</p>
+        </div>
+      </div>
+
+      <div class="text-xs text-center md:text-right space-y-1">
+        <p class="text-slate-300 font-semibold">Atención y Urgencias: Lunes a Domingo 07:00 – 22:00 · WhatsApp +591 70046409</p>
+        <p>&copy; 2026 AdaptaVida Bolivia · Alquiler Inteligente y Sanitizado de Equipos Ortopédicos</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante WhatsApp -->
+  <a href="#cotizador" aria-label="Ir al cotizador" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-brand-teal hover:bg-brand-darkTeal text-white shadow-xl flex items-center justify-center text-2xl transition transform hover:scale-105">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    // Catálogo exacto con tarifas semanales, mensuales y depósito reembolsable en Bs
+    const equipmentCatalog = [
+      {
+        id: 'silla-estandar',
+        name: 'Silla de Ruedas Estándar Plegable',
+        category: 'Movilidad',
+        weekly: 180,
+        monthly: 550,
+        deposit: 200,
+        icon: 'fa-wheelchair',
+        gps: false,
+        description: 'Estructura plegable resistente, apoyabrazos acolchados y frenos bilaterales seguros.'
+      },
+      {
+        id: 'silla-neurologica',
+        name: 'Silla de Ruedas Neurológica / Reclinable',
+        category: 'Movilidad',
+        weekly: 280,
+        monthly: 850,
+        deposit: 350,
+        icon: 'fa-wheelchair-move',
+        gps: true,
+        description: 'Respaldo reclinable con cabezal anatómico y elevapiernas para pacientes con control postural asistido.'
+      },
+      {
+        id: 'andador-aluminio',
+        name: 'Andador Ortopédico de Aluminio con Ruedas',
+        category: 'Apoyo',
+        weekly: 90,
+        monthly: 280,
+        deposit: 150,
+        icon: 'fa-person-walking-with-cane',
+        gps: false,
+        description: 'Aluminio ultraliviano regulable en altura con ruedas delanteras para desplazamiento fluido.'
+      },
+      {
+        id: 'muletas-axilares',
+        name: 'Muletas Axilares Regulables (Par)',
+        category: 'Apoyo',
+        weekly: 60,
+        monthly: 180,
+        deposit: 100,
+        icon: 'fa-crutch',
+        gps: false,
+        description: 'Par de muletas ajustables con almohadillas ergonómicas y puntas antideslizantes.'
+      },
+      {
+        id: 'cama-clinica',
+        name: 'Cama Clínica Ortopédica Manual (2 Manivelas + Colchón)',
+        category: 'Descanso Clínico',
+        weekly: 450,
+        monthly: 1350,
+        deposit: 600,
+        icon: 'fa-bed-pulse',
+        gps: true,
+        description: 'Elevación de cabecera y piernas mediante 2 manivelas, barandas abatibles y colchón clínico incluido.'
+      },
+      {
+        id: 'grua-transferencia',
+        name: 'Grúa de Transferencia de Pacientes',
+        category: 'Descanso Clínico',
+        weekly: 400,
+        monthly: 1200,
+        deposit: 500,
+        icon: 'fa-hospital-user',
+        gps: true,
+        description: 'Elevador hidráulico/eléctrico con arnés acolchado para trasladar pacientes de cama a silla sin esfuerzo.'
+      }
+    ];
+
+    let activePeriod = 'week';
+    let activeCategory = 'Todos';
+
+    // Menú móvil toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    // Cambiar modalidad semanal / mensual
+    function setBillingPeriod(period) {
+      activePeriod = period;
+      const btnW = document.getElementById('btnWeekly');
+      const btnM = document.getElementById('btnMonthly');
+
+      if (period === 'week') {
+        btnW.className = 'px-5 py-3 rounded-xl text-sm font-bold bg-brand-teal text-white shadow-sm transition cursor-pointer';
+        btnM.className = 'px-5 py-3 rounded-xl text-sm font-bold text-slate-600 hover:text-brand-navy transition cursor-pointer';
+      } else {
+        btnM.className = 'px-5 py-3 rounded-xl text-sm font-bold bg-brand-teal text-white shadow-sm transition cursor-pointer';
+        btnW.className = 'px-5 py-3 rounded-xl text-sm font-bold text-slate-600 hover:text-brand-navy transition cursor-pointer';
+      }
+
+      renderCatalogCards();
+      document.getElementById('quotePeriod').value = period;
+      updateQuoteSummary();
+    }
+
+    // Filtrar categorías
+    function filterCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-navy text-white transition cursor-pointer';
+        } else {
+          btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-surface border border-slate-200 text-slate-600 hover:bg-slate-100 transition cursor-pointer';
+        }
+      });
+      renderCatalogCards();
+    }
+
+    // Renderizar tarjetas del catálogo
+    function renderCatalogCards() {
+      const container = document.getElementById('catalogGrid');
+      const filtered = activeCategory === 'Todos'
+        ? equipmentCatalog
+        : equipmentCatalog.filter(item => item.category === activeCategory);
+
+      container.innerHTML = filtered.map(item => {
+        const price = activePeriod === 'week' ? item.weekly : item.monthly;
+        const unitLabel = activePeriod === 'week' ? '/semana' : '/mes';
+        const secondaryLabel = activePeriod === 'week' ? `Bs ${item.monthly}/mes` : `Bs ${item.weekly}/sem`;
+
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/90 p-6 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-teal-300 transition duration-300">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-brand-darkTeal">${item.category}</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+                  <i class="fa-solid fa-shield-virus text-brand-teal mr-1"></i>Sanitizado
+                </span>
+              </div>
+
+              <div class="w-14 h-14 rounded-2xl bg-brand-surface border border-slate-200/70 text-brand-navy flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid ${item.icon}"></i>
+              </div>
+
+              <h3 class="text-lg font-extrabold text-brand-navy leading-snug mb-2">${item.name}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">${item.description}</p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 space-y-4">
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <span class="text-3xl font-extrabold text-brand-navy">Bs ${price}</span>
+                  <span class="text-xs font-semibold text-slate-500">${unitLabel}</span>
+                </div>
+                <span class="text-xs font-semibold text-slate-400">${secondaryLabel}</span>
+              </div>
+
+              <div class="bg-brand-surface rounded-xl px-3.5 py-2.5 border border-slate-200/70 flex items-center justify-between text-xs">
+                <span class="text-slate-600 font-medium">Depósito reembolsable:</span>
+                <span class="font-extrabold text-brand-darkTeal">Bs ${item.deposit}</span>
+              </div>
+
+              <button onclick="selectEquipmentForQuote('${item.id}')" class="w-full py-3.5 px-4 rounded-2xl bg-brand-teal hover:bg-brand-darkTeal text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-teal-600/15 transition cursor-pointer">
+                <span>Seleccionar para cotizar</span>
+                <i class="fa-solid fa-arrow-down text-xs"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Poblar selector del cotizador
+    function initQuoteSelector() {
+      const select = document.getElementById('quoteEquipment');
+      select.innerHTML = equipmentCatalog.map(item =>
+        `<option value="${item.id}">${item.name} — Bs ${item.weekly}/sem | Bs ${item.monthly}/mes</option>`
+      ).join('');
+    }
+
+    // Precargar equipo desde catálogo y desplazarse al cotizador
+    function selectEquipmentForQuote(equipmentId) {
+      document.getElementById('quoteEquipment').value = equipmentId;
+      document.getElementById('quotePeriod').value = activePeriod;
+      updateQuoteSummary();
+
+      const quoteSection = document.getElementById('cotizador');
+      quoteSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Actualizar cálculo en tiempo real
+    function updateQuoteSummary() {
+      const equipId = document.getElementById('quoteEquipment').value;
+      const period = document.getElementById('quotePeriod').value;
+      const qty = Math.max(1, parseInt(document.getElementById('quoteQty').value, 10) || 1);
+      const shippingCost = parseInt(document.getElementById('quoteZone').value, 10);
+
+      document.getElementById('quoteQtyLabel').textContent = period === 'week' ? 'semanas' : 'meses';
+
+      const item = equipmentCatalog.find(e => e.id === equipId) || equipmentCatalog[0];
+      const unitRate = period === 'week' ? item.weekly : item.monthly;
+      const rentSubtotal = unitRate * qty;
+      const serviceSubtotal = rentSubtotal + shippingCost;
+      const grandTotal = serviceSubtotal + item.deposit;
+
+      const unitWord = period === 'week'
+        ? (qty === 1 ? 'semana' : 'semanas')
+        : (qty === 1 ? 'mes' : 'meses');
+
+      document.getElementById('summaryEquipTitle').textContent = item.name;
+      document.getElementById('summaryDurationText').textContent = `Modalidad: ${qty} ${unitWord}`;
+      document.getElementById('summaryRentCost').textContent = `Bs ${rentSubtotal.toLocaleString('es-BO')}`;
+      document.getElementById('summaryShippingCost').textContent = `Bs ${shippingCost}`;
+      document.getElementById('summaryServiceSubtotal').textContent = `Bs ${serviceSubtotal.toLocaleString('es-BO')}`;
+      document.getElementById('summaryDepositCost').textContent = `Bs ${item.deposit}`;
+      document.getElementById('summaryGrandTotal').textContent = `Bs ${grandTotal.toLocaleString('es-BO')}`;
+    }
+
+    // Enviar cotización a WhatsApp Business
+    function sendQuoteToWhatsApp(event) {
+      event.preventDefault();
+      const equipId = document.getElementById('quoteEquipment').value;
+      const item = equipmentCatalog.find(e => e.id === equipId) || equipmentCatalog[0];
+      const period = document.getElementById('quotePeriod').value;
+      const qty = Math.max(1, parseInt(document.getElementById('quoteQty').value, 10) || 1);
+      const zoneSelect = document.getElementById('quoteZone');
+      const zoneText = zoneSelect.options[zoneSelect.selectedIndex].text;
+      const clientName = document.getElementById('quoteClientName').value.trim();
+      const address = document.getElementById('quoteAddress').value.trim();
+
+      const rentCost = document.getElementById('summaryRentCost').textContent;
+      const shippingCost = document.getElementById('summaryShippingCost').textContent;
+      const depositCost = document.getElementById('summaryDepositCost').textContent;
+      const grandTotal = document.getElementById('summaryGrandTotal').textContent;
+      const unitWord = period === 'week' ? (qty === 1 ? 'semana' : 'semanas') : (qty === 1 ? 'mes' : 'meses');
+
+      const message =
+        `Hola *AdaptaVida Santa Cruz*, soy *${clientName}* y solicito reservar:\n\n` +
+        `• *Equipo:* ${item.name}\n` +
+        `• *Plazo:* ${qty} ${unitWord}\n` +
+        `• *Zona:* ${zoneText}\n` +
+        `• *Dirección / Clínica:* ${address}\n\n` +
+        `*Detalle de Cotización:*\n` +
+        `- Alquiler: ${rentCost}\n` +
+        `- Envío + Recojo sanitizado: ${shippingCost}\n` +
+        `- Depósito reembolsable (100%): ${depositCost}\n` +
+        `- *Total inicial QR:* ${grandTotal}\n\n` +
+        `Tengo listos mi CI vigente y factura CRE/SAGUAPAC para la validación.`;
+
+      const url = `https://wa.me/59170046409?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Inicialización al cargar
+    initQuoteSelector();
+    renderCatalogCards();
+    updateQuoteSummary();
+  
+    // Abrir y cerrar ventana del Business Model Canvas (BMC)
+    function openBMCModal() {
+      document.getElementById('bmc-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeBMCModal() {
+      document.getElementById('bmc-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeBMCModal();
+    });
+  </script>
+</body>
+</html>
